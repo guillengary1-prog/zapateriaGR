@@ -1,0 +1,5 @@
+body{font-family:'Poppins',sans-serif;color:#212121;background:#FAFAFA;}
+.card{border-radius:12px;transition:transform .2s;border:none;}
+.card:hover{transform:translateY(-3px);}
+.table thead th{font-weight:600;border:none;}
+footer{margin-top:auto;}

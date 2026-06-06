@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head('Admin - Zapateria')"></head>
+<body><nav th:replace="fragments/header :: navbar"></nav>
+<div class="container my-5"><h2 class="fw-bold mb-4" style="color:#4A148C;" th:text="${zapateria.id!=null?'Editar Zapateria':'Nueva Zapateria'}"></h2>
+<div class="card shadow-sm"><div class="card-body"><form th:action="@{/admin/zapaterias/guardar}" th:object="${zapateria}" method="post">
+<input type="hidden" th:field="*{id}"/>
+<div class="mb-3"><label>Nombre</label><input class="form-control" th:field="*{nombre}" required/></div>
+<div class="mb-3"><label>Tipo</label><select class="form-select" th:field="*{tipo}"><option>Deportiva</option><option>Casual</option><option>Formal</option><option>Infantil</option><option>Mixta</option></select></div>
+<div class="mb-3"><label>Direccion</label><input class="form-control" th:field="*{direccion}" required/></div>
+<div class="row"><div class="col-md-4 mb-3"><label>Departamento</label><input class="form-control" th:field="*{departamento}"/></div><div class="col-md-4 mb-3"><label>Municipio</label><input class="form-control" th:field="*{municipio}"/></div><div class="col-md-4 mb-3"><label>Horario</label><input class="form-control" th:field="*{horario}"/></div></div>
+<button class="btn" style="background:#4A148C;color:#fff;">Guardar</button> <a th:href="@{/admin/zapaterias}" class="btn btn-outline-secondary ms-2">Cancelar</a>
+</form></div></div></div><div th:replace="fragments/footer :: footer"></div></body></html>

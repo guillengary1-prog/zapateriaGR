@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head('ZapateSV - Zapaterias')"></head>
+<body><nav th:replace="fragments/header :: navbar"></nav>
+<div class="container my-5"><h1 class="fw-bold mb-4" style="color:#4A148C;">Directorio de Zapaterias</h1>
+<div class="row g-4"><div th:each="z:${zapaterias}" class="col-md-6"><div class="card shadow-sm h-100"><div class="card-body">
+    <h5 class="card-title fw-bold" th:text="${z.nombre}"></h5>
+    <p class="mb-1"><strong>Tipo:</strong> <span th:text="${z.tipo}"></span></p>
+    <p class="mb-1"><strong>Direccion:</strong> <span th:text="${z.direccion}"></span></p>
+    <p class="mb-1"><strong>Horario:</strong> <span th:text="${z.horario}"></span></p>
+    <p class="mb-0 text-muted" th:text="${z.departamento}+', '+${z.municipio}"></p>
+</div></div></div></div></div>
+<div th:replace="fragments/footer :: footer"></div></body></html>

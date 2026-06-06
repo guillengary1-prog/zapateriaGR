@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head('Admin - Zapaterias')"></head>
+<body><nav th:replace="fragments/header :: navbar"></nav>
+<div class="container my-5"><div class="d-flex justify-content-between mb-3"><h2 class="fw-bold" style="color:#4A148C;">Zapaterias</h2><a th:href="@{/admin/zapaterias/nueva}" class="btn btn-success">+ Nueva</a></div>
+<div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></div>
+<table class="table table-hover table-striped"><thead style="background:#4A148C;"><tr><th class="text-white">ID</th><th class="text-white">Nombre</th><th class="text-white">Tipo</th><th class="text-white">Direccion</th><th class="text-white">Acciones</th></tr></thead>
+<tbody><tr th:each="z:${zapaterias}"><td th:text="${z.id}"></td><td th:text="${z.nombre}"></td><td th:text="${z.tipo}"></td><td th:text="${z.direccion}"></td>
+<td><a th:href="@{/admin/zapaterias/editar/{id}(id=${z.id})}" class="btn btn-sm btn-warning">Editar</a> <a th:href="@{/admin/zapaterias/eliminar/{id}(id=${z.id})}" class="btn btn-sm btn-danger" onclick="return confirm('Eliminar?')">Eliminar</a></td></tr></tbody></table>
+<a th:href="@{/admin}" class="btn btn-outline-secondary">Volver</a></div>
+<div th:replace="fragments/footer :: footer"></div></body></html>

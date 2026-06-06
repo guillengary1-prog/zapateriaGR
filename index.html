@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZapateSV - Directorio de Zapaterias</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--primary:#4A148C;--primary-l:#7B1FA2;--accent:#FFD600;--dark:#212121;--light:#F5F5F5;--success:#2E7D32;--danger:#C62828;}
+        *{box-sizing:border-box;}
+        body{font-family:'Poppins',sans-serif;color:var(--dark);background:#FAFAFA;margin:0;}
+        .navbar{background:linear-gradient(135deg,var(--primary),var(--primary-l))!important;}
+        .navbar-brand{font-size:1.5rem;font-weight:700;}
+        .brand-y{color:var(--accent);}
+        .brand-w{color:#fff;}
+        .nav-link{color:#E1BEE7!important;font-weight:500;transition:.2s;}
+        .nav-link:hover,.nav-link.active{color:#fff!important;}
+        .btn-admin{background:var(--accent);color:#333!important;border:none;border-radius:6px;padding:6px 18px!important;font-weight:600;}
+        .btn-admin:hover{background:#FFC107;color:#333!important;}
+        .hero{background:linear-gradient(135deg,#4A148C,#7B1FA2,#9C27B0);padding:80px 20px;text-align:center;color:#fff;position:relative;overflow:hidden;}
+        .hero::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;border-radius:50%;background:rgba(255,214,0,.1);}
+        .hero::after{content:'';position:absolute;bottom:-60px;left:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.04);}
+        .hero h1{font-size:2.4rem;font-weight:700;position:relative;z-index:1;}
+        .hero p{color:#CE93D8;font-size:1.1rem;max-width:550px;margin:15px auto 0;position:relative;z-index:1;}
+        .btn-hero{background:var(--accent);color:#333;border:none;padding:14px 36px;border-radius:8px;font-size:1.05rem;font-weight:700;margin-top:25px;box-shadow:0 4px 20px rgba(255,214,0,.4);transition:.3s;position:relative;z-index:1;cursor:pointer;text-decoration:none;display:inline-block;}
+        .btn-hero:hover{background:#FFC107;transform:translateY(-2px);color:#333;}
+        .card-z{background:#fff;border-radius:14px;padding:24px 20px;box-shadow:0 2px 20px rgba(0,0,0,.06);transition:transform .3s,box-shadow .3s;border:none;}
+        .card-z:hover{transform:translateY(-5px);box-shadow:0 8px 30px rgba(0,0,0,.1);}
+        .table thead{background:var(--primary);}
+        .table thead th{color:#fff;font-weight:600;font-size:.85rem;border:none;padding:12px 16px;white-space:nowrap;}
+        .table tbody td{padding:10px 16px;vertical-align:middle;font-size:.9rem;}
+        .table-hover tbody tr:hover{background:#F3E5F5!important;}
+        .price{font-weight:700;color:var(--success);}
+        .badge-m{background:var(--primary-l);color:#fff;padding:3px 12px;border-radius:12px;font-size:.78rem;font-weight:500;}
+        .badge-g{padding:3px 10px;border-radius:12px;font-size:.78rem;font-weight:500;}
+        .badge-h{background:#1565C0;color:#fff;}.badge-mu{background:#AD1457;color:#fff;}.badge-u{background:#FF6F00;color:#fff;}
+        .section-title{font-size:1.6rem;font-weight:700;color:var(--primary);margin-bottom:20px;}
+        .filter-card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 1px 10px rgba(0,0,0,.06);margin-bottom:20px;}
+        .filter-card label{font-weight:600;font-size:.85rem;color:#555;}
+        .admin-stat{border-radius:14px;padding:30px 20px;text-align:center;color:#fff;box-shadow:0 4px 20px rgba(0,0,0,.15);}
+        .admin-stat h2{font-size:2.5rem;font-weight:700;margin:0;}
+        .admin-stat p{margin:5px 0 15px;opacity:.9;}
+        .admin-stat .btn{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);font-weight:600;font-size:.85rem;}
+        .team-member{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:10px;margin-bottom:6px;}
+        .team-member:nth-child(odd){background:var(--light);}
+        .team-avatar{width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;flex-shrink:0;}
+        footer{background:#1a1a2e;color:#999;padding:30px 0 22px;margin-top:50px;}
+        .page-section{display:none;}.page-section.active{display:block;}
+        .form-card{background:#fff;padding:24px;border-radius:12px;box-shadow:0 1px 10px rgba(0,0,0,.06);}
+        .zap-card{border-left:4px solid var(--primary);}
+        @media(max-width:768px){.hero h1{font-size:1.6rem;}.hero{padding:50px 16px;}}
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#" onclick="showPage('home')"><span class="brand-y">Zapate</span><span class="brand-w">SV</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link active" href="#" onclick="showPage('home')" id="nav-home">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('catalogo')" id="nav-catalogo">Catálogo</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('zapaterias')" id="nav-zapaterias">Zapaterías</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('about')" id="nav-about">Acerca de</a></li>
+                <li class="nav-item ms-2"><a class="nav-link btn-admin" href="#" onclick="showPage('admin')" id="nav-admin">Admin</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page-section active">
+    <section class="hero">
+        <h1>Encuentra tu calzado ideal<br>en El Salvador</h1>
+        <p>Explora el directorio más completo de zapaterías, marcas y productos del país.</p>
+        <a href="#" class="btn-hero" onclick="showPage('catalogo')">Ver Catálogo</a>
+    </section>
+    <section class="container my-5">
+        <div class="row g-4 justify-content-center mb-5">
+            <div class="col-md-3"><div class="card-z text-center"><div style="font-size:2.5rem;">👟</div><h5 class="fw-bold mt-2">Deportivo</h5><p class="text-muted small">Nike, Adidas y más</p></div></div>
+            <div class="col-md-3"><div class="card-z text-center"><div style="font-size:2.5rem;">👞</div><h5 class="fw-bold mt-2">Casual</h5><p class="text-muted small">Converse, Vans</p></div></div>
+            <div class="col-md-3"><div class="card-z text-center"><div style="font-size:2.5rem;">👢</div><h5 class="fw-bold mt-2">Trabajo</h5><p class="text-muted small">CAT, botas</p></div></div>
+            <div class="col-md-3"><div class="card-z text-center"><div style="font-size:2.5rem;">👠</div><h5 class="fw-bold mt-2">Formal</h5><p class="text-muted small">Elegancia</p></div></div>
+        </div>
+        <h2 class="section-title">Productos Disponibles</h2>
+        <div class="table-responsive"><table class="table table-hover table-striped align-middle" id="tabla-home"><thead><tr><th>Modelo</th><th>Marca</th><th>Zapatería</th><th>Género</th><th>Tallas</th><th>Precio</th></tr></thead><tbody></tbody></table></div>
+    </section>
+</div>
+
+<!-- CATALOGO -->
+<div id="page-catalogo" class="page-section">
+    <div class="container my-5">
+        <h1 class="section-title">Catálogo de Calzado</h1>
+        <div class="filter-card">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-3"><label class="form-label">Marca</label><select id="f-marca" class="form-select" onchange="filtrar()"><option value="">-- Todas --</option></select></div>
+                <div class="col-md-3"><label class="form-label">Zapatería</label><select id="f-zap" class="form-select" onchange="filtrar()"><option value="">-- Todas --</option></select></div>
+                <div class="col-md-3"><label class="form-label">Género</label><select id="f-gen" class="form-select" onchange="filtrar()"><option value="">-- Todos --</option><option>Hombre</option><option>Mujer</option><option>Unisex</option></select></div>
+                <div class="col-md-3"><button class="btn w-100" style="background:var(--primary);color:#fff;border-radius:8px;padding:10px;" onclick="limpiar()">Limpiar</button></div>
+            </div>
+        </div>
+        <div class="table-responsive"><table class="table table-hover table-striped align-middle" id="tabla-cat"><thead><tr><th>#</th><th>Modelo</th><th>Marca</th><th>Zapatería</th><th>Género</th><th>Tallas</th><th>Precio</th></tr></thead><tbody></tbody></table></div>
+        <p id="no-res" class="text-muted text-center" style="display:none;">No se encontraron productos.</p>
+    </div>
+</div>
+
+<!-- ZAPATERIAS -->
+<div id="page-zapaterias" class="page-section">
+    <div class="container my-5">
+        <h1 class="section-title">Directorio de Zapaterías</h1>
+        <div class="row g-4" id="zap-cards"></div>
+    </div>
+</div>
+
+<!-- ADMIN -->
+<div id="page-admin" class="page-section">
+    <div class="container my-5">
+        <h1 class="section-title">Panel de Administración</h1>
+        <div id="adm-dash">
+            <div class="row g-4 mb-4">
+                <div class="col-md-4"><div class="admin-stat" style="background:var(--primary);"><h2>5</h2><p>Zapaterías</p><button class="btn btn-sm" onclick="admView('zap')">Gestionar</button></div></div>
+                <div class="col-md-4"><div class="admin-stat" style="background:var(--accent);color:#333;"><h2>12</h2><p style="color:#333;">Productos</p><button class="btn btn-sm" style="border-color:#333;color:#333;" onclick="admView('prod')">Gestionar</button></div></div>
+                <div class="col-md-4"><div class="admin-stat" style="background:var(--success);"><h2>5</h2><p>Marcas</p></div></div>
+            </div>
+        </div>
+        <div id="adm-zap" style="display:none;">
+            <div class="d-flex justify-content-between align-items-center mb-3"><h3 style="color:var(--primary);margin:0;">Zapaterías</h3><button class="btn btn-success btn-sm" onclick="toggleF('fz')">+ Nueva</button></div>
+            <div id="fz" class="form-card mb-3" style="display:none;"><h5 style="color:var(--primary);">Nueva Zapatería</h5><div class="row g-3"><div class="col-md-3"><input id="fz-nombre" class="form-control" placeholder="Nombre"></div><div class="col-md-3"><select id="fz-tipo" class="form-select"><option>Deportiva</option><option>Casual</option><option>Formal</option><option>Mixta</option></select></div><div class="col-md-3"><input id="fz-direccion" class="form-control" placeholder="Dirección"></div><div class="col-md-3"><input id="fz-horario" class="form-control" placeholder="Horario"></div></div><div class="mt-3"><button class="btn btn-sm" style="background:var(--primary);color:#fff;" onclick="guardarZapateria()">Guardar</button> <button class="btn btn-sm btn-outline-secondary" onclick="toggleF('fz')">Cancelar</button></div></div>
+            <div class="table-responsive"><table class="table table-hover table-striped" id="adm-zap-t"><thead style="background:var(--primary);"><tr><th class="text-white">ID</th><th class="text-white">Nombre</th><th class="text-white">Tipo</th><th class="text-white">Dirección</th><th class="text-white">Horario</th><th class="text-white">Acciones</th></tr></thead><tbody></tbody></table></div>
+            <button class="btn btn-outline-secondary btn-sm mt-2" onclick="admView('dash')">← Volver</button>
+        </div>
+        <div id="adm-prod" style="display:none;">
+            <div class="d-flex justify-content-between align-items-center mb-3"><h3 style="color:var(--primary);margin:0;">Productos</h3><button class="btn btn-success btn-sm" onclick="toggleF('fp')">+ Nuevo</button></div>
+            <div id="fp" class="form-card mb-3" style="display:none;"><h5 style="color:var(--primary);">Nuevo Producto</h5><div class="row g-3"><div class="col-md-3"><select class="form-select" id="fp-zap"></select></div><div class="col-md-2"><select class="form-select" id="fp-marca"></select></div><div class="col-md-2"><input id="fp-modelo" class="form-control" placeholder="Modelo"></div><div class="col-md-2"><select id="fp-genero" class="form-select"><option>Hombre</option><option>Mujer</option><option>Unisex</option></select></div><div class="col-md-1"><input id="fp-tallas" class="form-control" placeholder="Tallas"></div><div class="col-md-2"><input id="fp-precio" type="number" class="form-control" step="0.01" placeholder="$0.00"></div></div><div class="mt-3"><button class="btn btn-sm" style="background:var(--primary);color:#fff;" onclick="guardarProducto()">Guardar</button> <button class="btn btn-sm btn-outline-secondary" onclick="toggleF('fp')">Cancelar</button></div></div>
+            <div class="table-responsive"><table class="table table-hover table-striped" id="adm-prod-t"><thead style="background:var(--primary);"><tr><th class="text-white">ID</th><th class="text-white">Modelo</th><th class="text-white">Marca</th><th class="text-white">Zapatería</th><th class="text-white">Precio</th><th class="text-white">Acciones</th></tr></thead><tbody></tbody></table></div>
+            <button class="btn btn-outline-secondary btn-sm mt-2" onclick="admView('dash')">← Volver</button>
+        </div>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<div id="page-about" class="page-section">
+    <div class="container my-5">
+        <h1 class="section-title">Acerca de ZapateSV</h1>
+        <div class="row"><div class="col-lg-8">
+            <h3 style="color:var(--primary-l);">Misión</h3>
+            <p>Facilitar a los consumidores salvadoreños la búsqueda de calzado proporcionando un directorio completo de zapaterías, marcas y productos con precios actualizados.</p>
+            <h3 style="color:var(--primary-l);margin-top:24px;">Visión</h3>
+            <p>Ser la plataforma líder de referencia para la consulta de zapaterías y calzado en El Salvador.</p>
+            <h3 style="color:var(--primary-l);margin-top:24px;">Equipo de Desarrollo</h3>
+            <div class="team-member"><div class="team-avatar">G</div><div><div class="fw-bold">Gary Rafael Guillén Ramírez</div><div class="text-muted small">GR202407 — Frontend Developer</div></div></div>
+            <div class="team-member"><div class="team-avatar">B</div><div><div class="fw-bold">Brayan Alexander Orellana García</div><div class="text-muted small">OG202301 — Backend Developer</div></div></div>
+            <div class="team-member"><div class="team-avatar">E</div><div><div class="fw-bold">Erick Arnoldo Lemus Hernández</div><div class="text-muted small">PG202301 — Full Stack / QA</div></div></div>
+            <p class="text-muted mt-4" style="font-size:.9rem;">Universidad Politécnica de El Salvador — Diseño de la Plataforma Web © 2026</p>
+        </div></div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-3"><div style="font-size:1.3rem;"><span class="brand-y" style="color:#FFD600;font-weight:700;">Zapate</span><span style="color:#fff;font-weight:700;">SV</span></div><p class="mt-2" style="font-size:.9rem;">Directorio de zapaterías de El Salvador.</p></div>
+            <div class="col-md-4 mb-3"><h6 style="color:#ccc;">Equipo</h6><p style="font-size:.85rem;">Gary Guillén &bull; Brayan Orellana &bull; Erick Lemus</p></div>
+            <div class="col-md-4 text-md-end mb-3"><p style="font-size:.85rem;">Universidad Politécnica de El Salvador<br>Diseño de la Plataforma Web © 2026</p></div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const ZAPATERIAS_DEFAULT=[
+{id:1,nombre:"MD El Salvador",tipo:"Mixta",direccion:"Metrocentro, San Salvador",depto:"San Salvador",muni:"San Salvador",horario:"9:00-20:00"},
+{id:2,nombre:"Hush Puppies Galerías",tipo:"Formal",direccion:"Galerías Escalón",depto:"San Salvador",muni:"San Salvador",horario:"10:00-20:00"},
+{id:3,nombre:"Payless Santa Tecla",tipo:"Mixta",direccion:"Plaza Merliot, Santa Tecla",depto:"La Libertad",muni:"Santa Tecla",horario:"9:00-19:00"},
+{id:4,nombre:"Sport Line Soyapango",tipo:"Deportiva",direccion:"C.C. Unicentro",depto:"San Salvador",muni:"Soyapango",horario:"9:00-19:00"},
+{id:5,nombre:"Calzado León Mejicanos",tipo:"Casual",direccion:"Calle Principal, Mejicanos",depto:"San Salvador",muni:"Mejicanos",horario:"8:00-18:00"}
+];
+let zapaterias = JSON.parse(localStorage.getItem('zapatesv_zapaterias')) || ZAPATERIAS_DEFAULT;
+const marcas=[
+{id:1,nombre:"Nike",pais:"Estados Unidos",cat:"Deportiva"},
+{id:2,nombre:"Adidas",pais:"Alemania",cat:"Deportiva"},
+{id:3,nombre:"Converse",pais:"Estados Unidos",cat:"Casual"},
+{id:4,nombre:"Vans",pais:"Estados Unidos",cat:"Casual"},
+{id:5,nombre:"CAT",pais:"Estados Unidos",cat:"Trabajo"}
+];
+const PRODUCTOS_DEFAULT=[
+{id:1,zId:1,zap:"MD El Salvador",mId:1,marca:"Nike",modelo:"Air Max 90",genero:"Hombre",tallas:"38-44",precio:89.99},
+{id:2,zId:1,zap:"MD El Salvador",mId:2,marca:"Adidas",modelo:"Superstar",genero:"Unisex",tallas:"36-44",precio:79.99},
+{id:3,zId:1,zap:"MD El Salvador",mId:3,marca:"Converse",modelo:"Chuck Taylor All Star",genero:"Unisex",tallas:"36-42",precio:54.99},
+{id:4,zId:2,zap:"Hush Puppies Galerías",mId:1,marca:"Nike",modelo:"Revolution 6",genero:"Mujer",tallas:"35-40",precio:64.99},
+{id:5,zId:2,zap:"Hush Puppies Galerías",mId:4,marca:"Vans",modelo:"Old Skool",genero:"Unisex",tallas:"36-43",precio:59.99},
+{id:6,zId:3,zap:"Payless Santa Tecla",mId:2,marca:"Adidas",modelo:"RunFalcon 3.0",genero:"Hombre",tallas:"39-44",precio:49.99},
+{id:7,zId:3,zap:"Payless Santa Tecla",mId:3,marca:"Converse",modelo:"One Star",genero:"Mujer",tallas:"35-40",precio:69.99},
+{id:8,zId:3,zap:"Payless Santa Tecla",mId:5,marca:"CAT",modelo:"Colorado Boot",genero:"Hombre",tallas:"39-45",precio:94.99},
+{id:9,zId:4,zap:"Sport Line Soyapango",mId:1,marca:"Nike",modelo:"Air Force 1",genero:"Unisex",tallas:"36-44",precio:99.99},
+{id:10,zId:4,zap:"Sport Line Soyapango",mId:2,marca:"Adidas",modelo:"Samba OG",genero:"Hombre",tallas:"38-44",precio:84.99},
+{id:11,zId:5,zap:"Calzado León Mejicanos",mId:4,marca:"Vans",modelo:"Slip-On Classic",genero:"Unisex",tallas:"36-42",precio:44.99},
+{id:12,zId:5,zap:"Calzado León Mejicanos",mId:3,marca:"Converse",modelo:"Run Star Hike",genero:"Mujer",tallas:"35-40",precio:74.99}
+];
+let productos = JSON.parse(localStorage.getItem('zapatesv_productos')) || PRODUCTOS_DEFAULT;
+
+function guardarDatos(){
+    localStorage.setItem('zapatesv_zapaterias', JSON.stringify(zapaterias));
+    localStorage.setItem('zapatesv_productos', JSON.stringify(productos));
+}
+
+function siguienteId(lista){
+    return lista.length ? Math.max(...lista.map(item=>Number(item.id)||0)) + 1 : 1;
+}
+
+function actualizarTodo(){
+    renderHome();
+    renderCat(productos);
+    renderZap();
+    actualizarFiltros();
+    actualizarStats();
+}
+
+function actualizarStats(){
+    const stats=document.querySelectorAll('.admin-stat h2');
+    if(stats[0])stats[0].textContent=zapaterias.length;
+    if(stats[1])stats[1].textContent=productos.length;
+    if(stats[2])stats[2].textContent=marcas.length;
+}
+
+function actualizarFiltros(){
+    const sm=document.getElementById('f-marca'),sz=document.getElementById('f-zap');
+    if(sm)sm.innerHTML='<option value="">-- Todas --</option>'+marcas.map(m=>`<option value="${m.nombre}">${m.nombre}</option>`).join('');
+    if(sz)sz.innerHTML='<option value="">-- Todas --</option>'+zapaterias.map(z=>`<option value="${z.nombre}">${z.nombre}</option>`).join('');
+}
+
+function showPage(p){
+    document.querySelectorAll('.page-section').forEach(e=>e.classList.remove('active'));
+    document.getElementById('page-'+p).classList.add('active');
+    document.querySelectorAll('.nav-link').forEach(e=>e.classList.remove('active'));
+    const n=document.getElementById('nav-'+p);if(n)n.classList.add('active');
+    window.scrollTo(0,0);
+    const nc=document.getElementById('navMenu');
+    if(nc&&nc.classList.contains('show'))new bootstrap.Collapse(nc).hide();
+}
+
+function gBadge(g){const c=g==='Hombre'?'badge-h':g==='Mujer'?'badge-mu':'badge-u';return `<span class="badge-g ${c}">${g}</span>`;}
+
+function renderHome(){
+    document.querySelector('#tabla-home tbody').innerHTML=productos.map(p=>`<tr><td class="fw-bold">${p.modelo}</td><td><span class="badge-m">${p.marca}</span></td><td>${p.zap}</td><td>${gBadge(p.genero)}</td><td>${p.tallas}</td><td class="price">$${p.precio.toFixed(2)}</td></tr>`).join('');
+}
+
+function renderCat(data){
+    const s=[...data].sort((a,b)=>a.precio-b.precio);
+    document.querySelector('#tabla-cat tbody').innerHTML=s.map((p,i)=>`<tr><td>${i+1}</td><td class="fw-bold">${p.modelo}</td><td><span class="badge-m">${p.marca}</span></td><td>${p.zap}</td><td>${gBadge(p.genero)}</td><td>${p.tallas}</td><td class="price">$${p.precio.toFixed(2)}</td></tr>`).join('');
+    document.getElementById('no-res').style.display=s.length===0?'block':'none';
+}
+
+function renderZap(){
+    document.getElementById('zap-cards').innerHTML=zapaterias.map(z=>`<div class="col-md-6"><div class="card-z zap-card"><h5 class="fw-bold" style="color:var(--primary);">${z.nombre}</h5><p class="mb-1"><strong>Tipo:</strong> ${z.tipo}</p><p class="mb-1"><strong>Dirección:</strong> ${z.direccion}</p><p class="mb-1"><strong>Horario:</strong> ${z.horario}</p><p class="mb-0 text-muted small">${z.depto}, ${z.muni}</p></div></div>`).join('');
+}
+
+function filtrar(){
+    const m=document.getElementById('f-marca').value,z=document.getElementById('f-zap').value,g=document.getElementById('f-gen').value;
+    let d=productos;
+    if(m)d=d.filter(p=>p.marca===m);if(z)d=d.filter(p=>p.zap===z);if(g)d=d.filter(p=>p.genero===g);
+    renderCat(d);
+}
+function limpiar(){document.getElementById('f-marca').value='';document.getElementById('f-zap').value='';document.getElementById('f-gen').value='';renderCat(productos);}
+
+function llenarSelectsAdmin(){
+    const sz=document.getElementById('fp-zap'), sm=document.getElementById('fp-marca');
+    if(sz)sz.innerHTML='<option value="">-- Zapatería --</option>'+zapaterias.map(z=>`<option value="${z.nombre}">${z.nombre}</option>`).join('');
+    if(sm)sm.innerHTML='<option value="">-- Marca --</option>'+marcas.map(m=>`<option value="${m.nombre}">${m.nombre}</option>`).join('');
+}
+
+function renderAdminZapaterias(){
+    const tbody=document.querySelector('#adm-zap-t tbody');
+    if(!tbody)return;
+    tbody.innerHTML=zapaterias.map(z=>`<tr><td>${z.id}</td><td>${z.nombre}</td><td>${z.tipo}</td><td>${z.direccion}</td><td>${z.horario}</td><td><button class="btn btn-sm btn-danger" style="font-size:.78rem;" onclick="eliminarZapateria(${z.id})">Eliminar</button></td></tr>`).join('');
+}
+
+function renderAdminProductos(){
+    const tbody=document.querySelector('#adm-prod-t tbody');
+    if(!tbody)return;
+    tbody.innerHTML=productos.map(p=>`<tr><td>${p.id}</td><td>${p.modelo}</td><td>${p.marca}</td><td>${p.zap}</td><td class="fw-bold">$${Number(p.precio).toFixed(2)}</td><td><button class="btn btn-sm btn-danger" style="font-size:.78rem;" onclick="eliminarProducto(${p.id})">Eliminar</button></td></tr>`).join('');
+    llenarSelectsAdmin();
+}
+
+function admView(v){
+    document.getElementById('adm-dash').style.display=v==='dash'?'block':'none';
+    document.getElementById('adm-zap').style.display=v==='zap'?'block':'none';
+    document.getElementById('adm-prod').style.display=v==='prod'?'block':'none';
+    if(v==='zap')renderAdminZapaterias();
+    if(v==='prod')renderAdminProductos();
+}
+
+function guardarZapateria(){
+    const nombre=document.getElementById('fz-nombre').value.trim();
+    const tipo=document.getElementById('fz-tipo').value;
+    const direccion=document.getElementById('fz-direccion').value.trim();
+    const horario=document.getElementById('fz-horario').value.trim();
+
+    if(!nombre||!direccion||!horario){
+        alert('Completa todos los campos de la zapatería.');
+        return;
+    }
+
+    zapaterias.push({
+        id:siguienteId(zapaterias),
+        nombre,
+        tipo,
+        direccion,
+        depto:'San Salvador',
+        muni:'San Salvador',
+        horario
+    });
+
+    guardarDatos();
+
+    document.getElementById('fz-nombre').value='';
+    document.getElementById('fz-direccion').value='';
+    document.getElementById('fz-horario').value='';
+    document.getElementById('fz').style.display='none';
+
+    actualizarTodo();
+    renderAdminZapaterias();
+}
+
+function guardarProducto(){
+    const zap=document.getElementById('fp-zap').value;
+    const marca=document.getElementById('fp-marca').value;
+    const modelo=document.getElementById('fp-modelo').value.trim();
+    const genero=document.getElementById('fp-genero').value;
+    const tallas=document.getElementById('fp-tallas').value.trim();
+    const precio=parseFloat(document.getElementById('fp-precio').value);
+
+    if(!zap||!marca||!modelo||!tallas||isNaN(precio)){
+        alert('Completa todos los campos del producto.');
+        return;
+    }
+
+    const zObj=zapaterias.find(z=>z.nombre===zap);
+    const mObj=marcas.find(m=>m.nombre===marca);
+
+    productos.push({
+        id:siguienteId(productos),
+        zId:zObj?zObj.id:null,
+        zap,
+        mId:mObj?mObj.id:null,
+        marca,
+        modelo,
+        genero,
+        tallas,
+        precio
+    });
+
+    guardarDatos();
+
+    document.getElementById('fp-modelo').value='';
+    document.getElementById('fp-tallas').value='';
+    document.getElementById('fp-precio').value='';
+    document.getElementById('fp').style.display='none';
+
+    actualizarTodo();
+    renderAdminProductos();
+}
+
+function eliminarProducto(id){
+    if(!confirm('¿Eliminar producto?'))return;
+
+    productos=productos.filter(p=>Number(p.id)!==Number(id));
+    guardarDatos();
+    actualizarTodo();
+    renderAdminProductos();
+}
+
+function eliminarZapateria(id){
+    if(!confirm('¿Eliminar zapatería? También se eliminarán sus productos.'))return;
+
+    const zap=zapaterias.find(z=>Number(z.id)===Number(id));
+    zapaterias=zapaterias.filter(z=>Number(z.id)!==Number(id));
+
+    if(zap){
+        productos=productos.filter(p=>p.zap!==zap.nombre);
+    }
+
+    guardarDatos();
+    actualizarTodo();
+    renderAdminZapaterias();
+}
+function toggleF(id){const e=document.getElementById(id);e.style.display=e.style.display==='none'?'block':'none';}
+
+document.addEventListener('DOMContentLoaded',function(){
+    actualizarFiltros();
+    actualizarTodo();
+    llenarSelectsAdmin();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head('Admin - Productos')"></head>
+<body><nav th:replace="fragments/header :: navbar"></nav>
+<div class="container my-5"><div class="d-flex justify-content-between mb-3"><h2 class="fw-bold" style="color:#4A148C;">Productos</h2><a th:href="@{/admin/productos/nuevo}" class="btn btn-success">+ Nuevo</a></div>
+<div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></div>
+<table class="table table-hover table-striped"><thead style="background:#4A148C;"><tr><th class="text-white">ID</th><th class="text-white">Modelo</th><th class="text-white">Marca</th><th class="text-white">Zapateria</th><th class="text-white">Precio</th><th class="text-white">Acciones</th></tr></thead>
+<tbody><tr th:each="p:${productos}"><td th:text="${p.id}"></td><td th:text="${p.modelo}"></td><td th:text="${p.marca.nombre}"></td><td th:text="${p.zapateria.nombre}"></td><td class="fw-bold" th:text="'$'+${p.precio}"></td>
+<td><a th:href="@{/admin/productos/eliminar/{id}(id=${p.id})}" class="btn btn-sm btn-danger" onclick="return confirm('Eliminar?')">Eliminar</a></td></tr></tbody></table>
+<a th:href="@{/admin}" class="btn btn-outline-secondary">Volver</a></div>
+<div th:replace="fragments/footer :: footer"></div></body></html>

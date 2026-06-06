@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head('ZapateSV - Inicio')"></head>
+<body>
+<nav th:replace="fragments/header :: navbar"></nav>
+<section class="text-white text-center py-5" style="background:linear-gradient(135deg,#4A148C,#7B1FA2,#9C27B0);">
+    <div class="container py-4">
+        <h1 class="display-4 fw-bold">Encuentra tu calzado ideal<br/>en El Salvador</h1>
+        <p class="lead mt-3" style="color:#E1BEE7;">Explora el directorio mas completo de zapaterias y marcas del pais.</p>
+        <a th:href="@{/catalogo}" class="btn btn-lg mt-3 px-4 fw-bold" style="background:#FFD600;color:#333;">Ver Catalogo</a>
+    </div>
+</section>
+<section class="container my-5">
+    <h2 class="text-center fw-bold mb-4" style="color:#4A148C;">Catalogo de Productos</h2>
+    <div class="table-responsive">
+        <table class="table table-hover table-striped align-middle">
+            <thead style="background:#4A148C;"><tr><th class="text-white">Producto</th><th class="text-white">Marca</th><th class="text-white">Zapateria</th><th class="text-white">Genero</th><th class="text-white">Tallas</th><th class="text-white">Precio</th></tr></thead>
+            <tbody><tr th:each="p : ${productos}">
+                <td th:text="${p.modelo}"></td><td th:text="${p.marca.nombre}"></td><td th:text="${p.zapateria.nombre}"></td>
+                <td th:text="${p.genero}"></td><td th:text="${p.tallas}"></td>
+                <td class="fw-bold" style="color:#2E7D32;" th:text="'$' + ${p.precio}"></td>
+            </tr></tbody>
+        </table>
+    </div>
+</section>
+<div th:replace="fragments/footer :: footer"></div>
+</body></html>

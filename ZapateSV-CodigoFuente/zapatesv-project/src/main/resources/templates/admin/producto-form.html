@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head('Admin - Producto')"></head>
+<body><nav th:replace="fragments/header :: navbar"></nav>
+<div class="container my-5"><h2 class="fw-bold mb-4" style="color:#4A148C;">Nuevo Producto</h2>
+<div class="card shadow-sm"><div class="card-body"><form th:action="@{/admin/productos/guardar}" th:object="${producto}" method="post">
+<div class="mb-3"><label>Zapateria</label><select class="form-select" th:field="*{zapateria.id}" required><option value="">-- Seleccione --</option><option th:each="z:${zapaterias}" th:value="${z.id}" th:text="${z.nombre}"></option></select></div>
+<div class="mb-3"><label>Marca</label><select class="form-select" th:field="*{marca.id}" required><option value="">-- Seleccione --</option><option th:each="m:${marcas}" th:value="${m.id}" th:text="${m.nombre}"></option></select></div>
+<div class="row"><div class="col-md-4 mb-3"><label>Modelo</label><input class="form-control" th:field="*{modelo}" required/></div><div class="col-md-4 mb-3"><label>Genero</label><select class="form-select" th:field="*{genero}"><option>Hombre</option><option>Mujer</option><option>Unisex</option></select></div><div class="col-md-4 mb-3"><label>Tallas</label><input class="form-control" th:field="*{tallas}" placeholder="36-42"/></div></div>
+<div class="mb-3"><label>Precio (USD)</label><input type="number" step="0.01" min="0.01" class="form-control" th:field="*{precio}" required/></div>
+<button class="btn" style="background:#4A148C;color:#fff;">Guardar</button> <a th:href="@{/admin/productos}" class="btn btn-outline-secondary ms-2">Cancelar</a>
+</form></div></div></div><div th:replace="fragments/footer :: footer"></div></body></html>

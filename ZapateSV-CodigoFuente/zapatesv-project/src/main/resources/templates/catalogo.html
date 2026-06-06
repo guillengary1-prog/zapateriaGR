@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head('ZapateSV - Catalogo')"></head>
+<body>
+<nav th:replace="fragments/header :: navbar"></nav>
+<div class="container my-5">
+    <h1 class="fw-bold mb-4" style="color:#4A148C;">Catalogo de Calzado</h1>
+    <div class="card shadow-sm mb-4"><div class="card-body">
+        <form th:action="@{/catalogo}" method="get" class="row g-3 align-items-end">
+            <div class="col-md-3"><label class="form-label fw-bold">Marca</label><select name="marcaId" class="form-select"><option value="">-- Todas --</option><option th:each="m:${marcas}" th:value="${m.id}" th:text="${m.nombre}"></option></select></div>
+            <div class="col-md-3"><label class="form-label fw-bold">Zapateria</label><select name="zapateriaId" class="form-select"><option value="">-- Todas --</option><option th:each="z:${zapaterias}" th:value="${z.id}" th:text="${z.nombre}"></option></select></div>
+            <div class="col-md-3"><label class="form-label fw-bold">Genero</label><select name="genero" class="form-select"><option value="">-- Todos --</option><option>Hombre</option><option>Mujer</option><option>Unisex</option></select></div>
+            <div class="col-md-3"><button type="submit" class="btn w-100" style="background:#4A148C;color:#fff;">Filtrar</button></div>
+        </form>
+    </div></div>
+    <div class="table-responsive">
+        <table class="table table-hover table-striped"><thead style="background:#4A148C;"><tr><th class="text-white">#</th><th class="text-white">Modelo</th><th class="text-white">Marca</th><th class="text-white">Zapateria</th><th class="text-white">Genero</th><th class="text-white">Tallas</th><th class="text-white">Precio</th></tr></thead>
+        <tbody><tr th:each="p,s:${productos}"><td th:text="${s.index+1}"></td><td th:text="${p.modelo}"></td><td th:text="${p.marca.nombre}"></td><td th:text="${p.zapateria.nombre}"></td><td th:text="${p.genero}"></td><td th:text="${p.tallas}"></td><td class="fw-bold" style="color:#2E7D32;" th:text="'$'+${p.precio}"></td></tr></tbody></table>
+    </div>
+</div>
+<div th:replace="fragments/footer :: footer"></div>
+</body></html>

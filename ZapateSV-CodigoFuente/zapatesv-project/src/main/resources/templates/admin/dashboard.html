@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head('Admin - Dashboard')"></head>
+<body><nav th:replace="fragments/header :: navbar"></nav>
+<div class="container my-5"><h1 class="fw-bold mb-4" style="color:#4A148C;">Panel de Administracion</h1>
+<div class="row g-4">
+<div class="col-md-4"><div class="card text-white shadow" style="background:#4A148C;"><div class="card-body text-center"><h2 th:text="${totalZapaterias}">0</h2><p>Zapaterias</p><a th:href="@{/admin/zapaterias}" class="btn btn-light btn-sm">Gestionar</a></div></div></div>
+<div class="col-md-4"><div class="card text-dark shadow" style="background:#FFD600;"><div class="card-body text-center"><h2 th:text="${totalProductos}">0</h2><p>Productos</p><a th:href="@{/admin/productos}" class="btn btn-dark btn-sm">Gestionar</a></div></div></div>
+<div class="col-md-4"><div class="card text-white shadow" style="background:#2E7D32;"><div class="card-body text-center"><h2 th:text="${totalMarcas}">0</h2><p>Marcas</p></div></div></div>
+</div></div><div th:replace="fragments/footer :: footer"></div></body></html>
